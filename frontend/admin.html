@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Receptionist - Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff 0%,
+                    #f8fbff 50%,
+                    #eef7ff 100%
+                );
+
+            color: #172554;
+        }
+
+        /* =========================
+           LAYOUT
+        ========================= */
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            width: 260px;
+            background:
+                linear-gradient(
+                    180deg,
+                    #0f1f3d 0%,
+                    #172b52 55%,
+                    #10213f 100%
+                );
+
+            color: white;
+            padding: 25px 18px;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            box-shadow: 8px 0 30px rgba(15, 31, 61, 0.12);
+
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 8px 8px 28px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3b82f6,
+                    #6366f1
+                );
+
+            font-size: 25px;
+
+            box-shadow:
+                0 8px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .brand-text h2 {
+            margin: 0;
+
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 3px;
+
+            font-size: 11px;
+            color: #b9c8e8;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            padding: 13px 15px;
+
+            border-radius: 12px;
+
+            color: #d7e1f5;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition: 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    #2f80ed,
+                    #4f46e5
+                );
+
+            color: white;
+
+            box-shadow:
+                0 8px 20px rgba(47, 128, 237, 0.28);
+        }
+
+        .nav-icon {
+            width: 24px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-spacer {
+            flex: 1;
+        }
+
+        .assistant-card {
+            padding: 20px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(59,130,246,0.28),
+                    rgba(99,102,241,0.15)
+                );
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            text-align: center;
+        }
+
+        .assistant-avatar {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .assistant-card h3 {
+            margin: 5px 0;
+
+            font-size: 14px;
+        }
+
+        .assistant-card p {
+            margin: 8px 0 0;
+
+            font-size: 11px;
+            line-height: 1.5;
+
+            color: #c9d6ef;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 260px;
+
+            width: calc(100% - 260px);
+
+            padding: 30px 35px 40px;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            margin: 0;
+
+            font-size: 32px;
+            letter-spacing: -0.8px;
+
+            color: #14213d;
+        }
+
+        .page-title p {
+            margin: 8px 0 0;
+
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .online {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-top: 12px;
+
+            color: #059669;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .online-dot {
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #10b981;
+
+            box-shadow:
+                0 0 0 4px rgba(16,185,129,0.12);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .date-box {
+            background: white;
+
+            padding: 12px 16px;
+
+            border-radius: 13px;
+
+            border: 1px solid #e5eaf2;
+
+            color: #475569;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            box-shadow:
+                0 5px 18px rgba(15,23,42,0.05);
+        }
+
+        .admin-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            background: white;
+
+            padding: 8px 13px 8px 8px;
+
+            border-radius: 14px;
+
+            border: 1px solid #e5eaf2;
+
+            box-shadow:
+                0 5px 18px rgba(15,23,42,0.05);
+        }
+
+
+
+        .admin-box {
+    cursor: pointer;
+}
+
+.admin-menu {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    min-width: 170px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.admin-menu-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #334155;
+}
+
+.admin-menu-item:hover {
+    background: #f1f5f9;
+}
+
+
+        .admin-avatar {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-weight: 800;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #6366f1
+                );
+        }
+
+        .admin-box span {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background: white;
+
+            border: 1px solid #e6ebf3;
+
+            box-shadow:
+                0 12px 30px rgba(15,23,42,0.06);
+
+            transition: transform 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 110px;
+            height: 110px;
+
+            right: -45px;
+            top: -45px;
+
+            border-radius: 50%;
+
+            opacity: 0.12;
+        }
+
+        .stat-blue {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f0f7ff
+                );
+        }
+
+        .stat-blue::after {
+            background: #2563eb;
+        }
+
+        .stat-yellow {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #fff9ed
+                );
+        }
+
+        .stat-yellow::after {
+            background: #f59e0b;
+        }
+
+        .stat-green {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #effdf7
+                );
+        }
+
+        .stat-green::after {
+            background: #10b981;
+        }
+
+        .stat-red {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #fff1f3
+                );
+        }
+
+        .stat-red::after {
+            background: #ef4444;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 21px;
+        }
+
+        .blue-icon {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .yellow-icon {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .green-icon {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .red-icon {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .stat-title {
+            margin-top: 17px;
+
+            color: #64748b;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            margin-top: 5px;
+
+            font-size: 31px;
+            font-weight: 800;
+
+            color: #172554;
+        }
+
+        /* =========================
+           APPOINTMENT PANEL
+        ========================= */
+
+        .appointment-panel {
+            background: white;
+
+            border-radius: 22px;
+
+            border: 1px solid #e5eaf2;
+
+            box-shadow:
+                0 15px 35px rgba(15,23,42,0.06);
+
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 24px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .panel-title-icon {
+            width: 45px;
+            height: 45px;
+
+            border-radius: 14px;
+
+            background: #e0edff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #2563eb;
+
+            font-size: 21px;
+        }
+
+        .panel-title h2 {
+            margin: 0;
+
+            font-size: 20px;
+
+            color: #172554;
+        }
+
+        .panel-title p {
+            margin: 4px 0 0;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .refresh-btn {
+            border: none;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            padding: 10px 14px;
+
+            border-radius: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .refresh-btn:hover {
+            background: #dbeafe;
+        }
+
+        /* =========================
+           FILTER BAR
+        ========================= */
+
+        .filters {
+            display: flex;
+            gap: 12px;
+
+            padding: 20px 25px;
+
+            background: #fbfcfe;
+
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .search-box {
+            flex: 1;
+
+            position: relative;
+        }
+
+        .search-box span {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input,
+        .filter-select {
+            width: 100%;
+
+            height: 43px;
+
+            border: 1px solid #dce3ed;
+
+            border-radius: 11px;
+
+            background: white;
+
+            outline: none;
+
+            font-size: 13px;
+
+            color: #334155;
+        }
+
+        .search-box input {
+            padding: 0 15px 0 40px;
+        }
+
+        .filter-select {
+            width: 170px;
+
+            padding: 0 12px;
+
+            cursor: pointer;
+        }
+
+        .search-box input:focus,
+        .filter-select:focus {
+            border-color: #60a5fa;
+
+            box-shadow:
+                0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+        }
+
+        th {
+            padding: 15px 18px;
+
+            background: #f8fafc;
+
+            color: #64748b;
+
+            text-align: left;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+
+            font-weight: 800;
+
+            border-bottom: 1px solid #e8edf4;
+        }
+
+        td {
+            padding: 16px 18px;
+
+            color: #334155;
+
+            font-size: 13px;
+
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        tbody tr {
+            transition: 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .appointment-id {
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            color: #172554;
+        }
+
+        .phone {
+            color: #64748b;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status-badge {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 11px;
+
+            border-radius: 999px;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+        }
+
+        .status-pending {
+            background: #fff7df;
+            color: #b45309;
+        }
+
+        .status-pending .status-dot {
+            background: #f59e0b;
+        }
+
+        .status-confirmed {
+            background: #dcfce7;
+            color: #047857;
+        }
+
+        .status-confirmed .status-dot {
+            background: #10b981;
+        }
+
+        .status-cancelled {
+            background: #ffe4e6;
+            color: #be123c;
+        }
+
+        .status-cancelled .status-dot {
+            background: #f43f5e;
+        }
+
+        .status-completed {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-completed .status-dot {
+            background: #2563eb;
+        }
+
+        /* =========================
+           STATUS SELECT
+        ========================= */
+
+        .status-select {
+            border: none;
+
+            padding: 7px 10px;
+
+            border-radius: 9px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            outline: none;
+
+            background: #f1f5f9;
+
+            color: #334155;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 55px 20px;
+
+            color: #94a3b8;
+        }
+
+        .empty-state-icon {
+            font-size: 42px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            margin: 0;
+
+            color: #475569;
+
+            font-size: 17px;
+        }
+
+        .empty-state p {
+            margin: 7px 0 0;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .panel-footer {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 17px 25px;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .record-count {
+            font-weight: 600;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .date-box {
+                display: none;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 75px;
+
+                padding: 20px 10px;
+            }
+
+            .brand-text,
+            .nav-item span:not(.nav-icon),
+            .assistant-card {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+            }
+
+            .nav-item {
+                justify-content: center;
+                padding: 13px 8px;
+            }
+
+            .main {
+                margin-left: 75px;
+
+                width: calc(100% - 75px);
+
+                padding: 22px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .page-title h1 {
+                font-size: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .main {
+                padding: 16px 10px;
+            }
+
+            .admin-box span {
+                display: none;
+            }
+
+            .panel-header {
+                padding: 18px;
+            }
+
+            .filters {
+                padding: 15px;
+            }
+
+            .panel-footer {
+                padding: 15px;
+            }
+        }
+
+
+        .settings-section {
+            margin-bottom: 30px;
+        }
+
+        .settings-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 24px;
+            margin-top: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .settings-card h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            color: #172554;
+        }
+
+        .settings-card p {
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+
+
+
+        .setting-row {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+
+
+
+        .setting-row div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .setting-row strong {
+            color: #172554;
+            font-size: 14px;
+        }
+
+        .setting-row span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .setting-row select {
+            min-width: 160px;
+            padding: 10px 14px;
+            border: 1px solid #dbe3ef;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #172554;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+
+
+        .admin-box {
+    cursor: pointer;
+}
+
+.admin-menu {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    min-width: 170px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.admin-menu-item {
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #334155;
+}
+
+.admin-menu-item:hover {
+    background: #f1f5f9;
+}
+
+.top-actions {
+    position: relative;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🤖
+            </div>
+
+            <div class="brand-text">
+                <h2>AI Receptionist</h2>
+                <span>Smart Appointments</span>
+            </div>
+
+        </div>
+
+        <nav class="nav">
+
+           <a href="/admin" class="nav-item active">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+
+            <a href="#appointments" class="nav-item">
+                <span class="nav-icon">📅</span>
+                <span>Appointments</span>
+            </a>
+
+            <a href="/calendar" class="nav-item">
+                <span class="nav-icon">🗓️</span>
+                <span>Calendar View</span>
+            </a>
+
+            <a href="/analytics" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Analytics</span>
+            </a>
+
+            <a href="/admin#settings" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="assistant-card">
+
+            <div class="assistant-avatar">
+                🤖
+            </div>
+
+            <h3>
+                Your AI Receptionist
+            </h3>
+
+            <p>
+                Book • Confirm • Manage
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <h1>
+                    AI Receptionist Dashboard
+                </h1>
+
+                <div class="online">
+                    <span class="online-dot"></span>
+                    System Online
+                </div>
+
+            </div>
+
+            <div class="top-actions">
+
+                <!-- Today-->
+
+                <button
+                    class="date-box top-action-button"
+                    onclick="showToday()"
+                    type="button"
+                >
+                    📅 Today
+                </button>
+
+                <!-- Admin -->
+                <button
+                    class="admin-box top-action-button"
+                    onclick="toggleAdminMenu()"
+                    type="button"
+                >
+                    <div class="admin-avatar">A</div>
+                    <span>Admin ▾</span>
+                </button>
+
+
+                
+                <div
+                    id="adminMenu"
+                    class="admin-menu"
+                >
+                <div
+                    class="admin-menu-item"
+                    onclick="location.href='/admin'"
+                >
+                    👤 Admin
+                </div>
+
+                <div
+                    class="admin-menu-item"
+                    onclick="location.href='/admin'"
+                >
+                    🔐 Admin Panel
+                </div>
+                    <div
+                        class="admin-menu-item"
+                        onclick="location.reload()"
+                    >
+                        ↻ Refresh Page
+                    </div>
+                </div>
+
+
+                
+
+
+                <!-- Save Settings -->
+                <button
+                    class="refresh-btn"
+                    onclick="saveSettings()"
+                    type="button"
+                    style="margin-top: 15px;"
+                >
+                    💾 Save Settings
+                </button>   
+
+
+               
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             STAT CARDS
+        ========================== -->
+
+        <section class="stats">
+
+            <div class="stat-card stat-blue">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Total Appointments
+                    </div>
+
+                    <div class="stat-icon blue-icon">
+                        📅
+                    </div>
+
+                </div>
+
+                <div
+                    class="stat-value"
+                    id="total">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat-card stat-yellow">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Pending
+                    </div>
+
+                    <div class="stat-icon yellow-icon">
+                        🕐
+                    </div>
+
+                </div>
+
+                <div
+                    class="stat-value"
+                    id="pending">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat-card stat-green">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Confirmed
+                    </div>
+
+                    <div class="stat-icon green-icon">
+                        ✓
+                    </div>
+
+                </div>
+
+                <div
+                    class="stat-value"
+                    id="confirmed">
+                    0
+                </div>
+
+            </div>
+
+
+            <div class="stat-card stat-red">
+
+                <div class="stat-top">
+
+                    <div class="stat-title">
+                        Cancelled
+                    </div>
+
+                    <div class="stat-icon red-icon">
+                        ✕
+                    </div>
+
+                </div>
+
+                <div
+                    class="stat-value"
+                    id="cancelled">
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             APPOINTMENTS
+        ========================== -->
+
+
+
+        <section id="settings" class="settings-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your AI Receptionist settings.</p>
+                </div>
+                <button
+    class="refresh-btn"
+    onclick="saveSettings()"
+    style="margin-top: 15px;"
+>
+    💾 Save Settings
+</button>
+            </div>
+
+            <div class="settings-card">
+                <h3>General Settings</h3>
+                <p>Manage your receptionist preferences.</p>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Default Language</strong>
+                        <span>Choose the language used by the AI receptionist.</span>
+                    </div>
+
+                    <select id="defaultLanguage">
+                        <option value="English">English</option>
+                        <option value="Hinglish">Hinglish</option>
+                    </select>
+                </div>
+
+                
+                <div class="setting-row">
+                <div>
+                    <strong>AI Receptionist Name</strong>
+                    <span>Choose the name displayed for your AI receptionist.</span>
+                </div>
+
+                <input
+                    type="text"
+                    id="receptionistName"
+                    value="AI Receptionist"
+                    placeholder="Enter receptionist name"
+                >
+                </div>
+                <div class="setting-row">
+                    <div>
+                        <strong>Appointment Reminder</strong>
+                        <span>Choose how many hours before the appointment to send an SMS reminder.</span>
+                    </div>
+
+                    <select id="reminderHours">
+                        <option value="24">24 hours before</option>
+                        <option value="12">12 hours before</option>
+                        <option value="6">6 hours before</option>
+                        <option value="2">2 hours before</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section
+            class="appointment-panel"
+            id="appointments">
+
+            <div class="panel-header">
+
+                <div class="panel-title">
+
+                    <div class="panel-title-icon">
+                        📅
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Appointments
+                        </h2>
+
+                        <p>
+                            Manage and update all appointments
+                        </p>
+
+                    </div>
+
+                </div>
+
+                    <button
+                        class="refresh-btn"
+
+
+                        onclick="refreshDashboard()">
+
+                        ↻ Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters">
+
+                <div class="search-box">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name, phone, purpose or ID..."
+                        oninput="filterAppointments()">
+
+                </div>
+
+
+                <select
+                    class="filter-select"
+                    id="statusFilter"
+                    onchange="filterAppointments()">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="confirmed">
+                        Confirmed
+                    </option>
+
+                    <option value="cancelled">
+                        Cancelled
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Phone
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Purpose
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="appointmentsTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="panel-footer">
+
+                <div
+                    class="record-count"
+                    id="recordCount">
+
+                    Showing 0 appointments
+
+                </div>
+
+                <div>
+                    AI Receptionist • Admin Panel
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    let allAppointments = [];
+
+
+    /* =========================
+       ESCAPE HTML
+    ========================== */
+
+    function escapeHtml(value) {
+
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* =========================
+       LOAD DASHBOARD
+    ========================== */
+
+    async function loadDashboard() {
+
+        try {
+
+            const statsResponse =
+                await fetch("/admin/stats");
+
+            if (!statsResponse.ok) {
+
+                throw new Error(
+                    "Failed to load statistics"
+                );
+
+            }
+
+            const stats =
+                await statsResponse.json();
+
+
+            document.getElementById(
+                "total"
+            ).textContent = stats.total;
+
+            document.getElementById(
+                "pending"
+            ).textContent = stats.pending;
+
+            document.getElementById(
+                "confirmed"
+            ).textContent = stats.confirmed;
+
+            document.getElementById(
+                "cancelled"
+            ).textContent = stats.cancelled;
+
+
+            const appointmentsResponse =
+                await fetch(
+                    "/admin/appointments"
+                );
+
+
+            if (!appointmentsResponse.ok) {
+
+                throw new Error(
+                    "Failed to load appointments"
+                );
+
+            }
+
+
+            const data =
+                await appointmentsResponse.json();
+
+
+            allAppointments =
+                data.appointments || [];
+
+
+            filterAppointments();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+
+            const table =
+                document.getElementById(
+                    "appointmentsTable"
+                );
+
+
+            if (table) {
+
+                table.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="empty-state">
+
+                            <div
+                                class="empty-state-icon">
+                                ⚠️
+                            </div>
+
+                            <h3>
+                                Unable to load appointments
+                            </h3>
+
+                            <p>
+                                Please refresh the dashboard.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }
+
+        }
+
+    }
+
+
+    /* =========================
+       FILTER APPOINTMENTS
+    ========================== */
+
+    function filterAppointments() {
+
+        const searchInput =
+            document.getElementById(
+                "searchInput"
+            );
+
+
+        const statusFilter =
+            document.getElementById(
+                "statusFilter"
+            );
+
+
+        const search =
+            searchInput
+                ? searchInput.value
+                    .toLowerCase()
+                    .trim()
+                : "";
+
+
+        const status =
+            statusFilter
+                ? statusFilter.value
+                : "all";
+
+
+        const filtered =
+            allAppointments.filter(
+                appointment => {
+
+                    const searchableText = `
+
+                        ${appointment.id}
+                        ${appointment.name}
+                        ${appointment.phone}
+                        ${appointment.purpose}
+                        ${appointment.date}
+                        ${appointment.time}
+
+                    `.toLowerCase();
+
+
+                    const matchesSearch =
+                        searchableText.includes(
+                            search
+                        );
+
+
+                    const matchesStatus =
+                        status === "all"
+                        ||
+                        appointment.status === status;
+
+
+                    return (
+                        matchesSearch &&
+                        matchesStatus
+                    );
+
+                }
+            );
+
+
+        renderAppointments(filtered);
+
+    }
+
+
+    /* =========================
+       RENDER APPOINTMENTS
+    ========================== */
+
+    function renderAppointments(
+        appointments
+    ) {
+
+        const table =
+            document.getElementById(
+                "appointmentsTable"
+            );
+
+
+        if (!table) {
+            return;
+        }
+
+
+        table.innerHTML = "";
+
+
+        if (appointments.length === 0) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty-state">
+
+                        <div
+                            class="empty-state-icon">
+                            🔍
+                        </div>
+
+                        <h3>
+                            No appointments found
+                        </h3>
+
+                        <p>
+                            Try changing your search or filter.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+
+            const recordCount =
+                document.getElementById(
+                    "recordCount"
+                );
+
+
+            if (recordCount) {
+
+                recordCount.textContent =
+                    "Showing 0 appointments";
+
+            }
+
+
+            return;
+
+        }
+
+
+        appointments.forEach(
+            appointment => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+
+                row.innerHTML = `
+
+                    <td>
+
+                        <span class="appointment-id">
+                            #${appointment.id}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="customer-name">
+
+                            ${escapeHtml(
+                                appointment.name
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="phone">
+
+                            ${escapeHtml(
+                                appointment.phone
+                            )}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            appointment.date
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            appointment.time
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        ${escapeHtml(
+                            appointment.purpose
+                        )}
+
+                    </td>
+
+
+                    <td>
+
+                        <select
+                            class="status-select"
+                            onchange="
+                                updateStatus(
+                                    ${appointment.id},
+                                    this.value
+                                )
+                            ">
+
+                            <option
+                                value="pending"
+                                ${
+                                    appointment.status ===
+                                    "pending"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Pending
+
+                            </option>
+
+
+                            <option
+                                value="confirmed"
+                                ${
+                                    appointment.status ===
+                                    "confirmed"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Confirmed
+
+                            </option>
+
+
+                            <option
+                                value="cancelled"
+                                ${
+                                    appointment.status ===
+                                    "cancelled"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Cancelled
+
+                            </option>
+
+
+                            <option
+                                value="completed"
+                                ${
+                                    appointment.status ===
+                                    "completed"
+                                        ? "selected"
+                                        : ""
+                                }>
+
+                                Completed
+
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                `;
+
+
+                table.appendChild(row);
+
+            }
+        );
+
+
+        const recordCount =
+            document.getElementById(
+                "recordCount"
+            );
+
+
+        if (recordCount) {
+
+            recordCount.textContent =
+                `Showing ${appointments.length} appointment${
+                    appointments.length === 1
+                        ? ""
+                        : "s"
+                }`;
+
+        }
+
+    }
+
+
+    /* =========================
+       REFRESH DASHBOARD
+    ========================== */
+
+    async function refreshDashboard() {
+
+        const button =
+            document.querySelector(
+                ".appointment-panel .refresh-btn"
+            );
+
+
+        if (button) {
+
+            button.disabled = true;
+
+            button.textContent =
+                "↻ Refreshing...";
+
+        }
+
+
+        try {
+
+            await loadDashboard();
+
+        }
+
+        finally {
+
+            if (button) {
+
+                button.disabled = false;
+
+                button.textContent =
+                    "↻ Refresh";
+
+            }
+
+        }
+
+    }
+
+
+    /* =========================
+       SAVE SETTINGS
+    ========================== */
+
+    async function saveSettings() {
+
+        const language =
+            document.getElementById(
+                "defaultLanguage"
+            ).value;
+
+
+        const receptionistName =
+            document.getElementById(
+                "receptionistName"
+            ).value.trim();
+
+
+        const reminderHours =
+            document.getElementById(
+                "reminderHours"
+            ).value;
+
+
+        localStorage.setItem(
+            "defaultLanguage",
+            language
+        );
+
+
+        localStorage.setItem(
+            "receptionistName",
+            receptionistName
+        );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `/admin/settings/reminder?reminder_hours=${reminderHours}`,
+                    {
+                        method: "PUT"
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (
+                !response.ok ||
+                !result.success
+            ) {
+
+                throw new Error(
+                    result.detail ||
+                    result.error ||
+                    "Reminder setting save failed."
+                );
+
+            }
+
+
+            alert(
+                "Settings saved successfully."
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+
+            alert(
+                "Unable to save settings: " +
+                error.message
+            );
+
+        }
+
+    }
+
+
+    /* =========================
+       LOAD SETTINGS
+    ========================== */
+
+    async function loadSettings() {
+
+        const language =
+            localStorage.getItem(
+                "defaultLanguage"
+            );
+
+
+        const receptionistName =
+            localStorage.getItem(
+                "receptionistName"
+            );
+
+
+        if (language) {
+
+            document.getElementById(
+                "defaultLanguage"
+            ).value = language;
+
+        }
+
+
+        if (receptionistName) {
+
+            document.getElementById(
+                "receptionistName"
+            ).value =
+                receptionistName;
+
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/admin/settings/reminder"
+                );
+
+
+            if (response.ok) {
+
+                const result =
+                    await response.json();
+
+
+                if (result.success) {
+
+                    document.getElementById(
+                        "reminderHours"
+                    ).value =
+                        String(
+                            result.reminder_hours
+                        );
+
+                }
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Unable to load reminder setting:",
+                error
+            );
+
+        }
+
+    }
+
+
+    /* =========================
+       TODAY
+    ========================== */
+
+    function showToday() {
+
+        const today =
+            new Date();
+
+
+        const formatted =
+            today.toLocaleDateString(
+                "en-IN",
+                {
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }
+            );
+
+
+        alert(
+            "Today is " +
+            formatted
+        );
+
+    }
+
+
+    /* =========================
+
+       ADMIN MENU
+    ========================== */
+
+    function toggleAdminMenu() {
+
+        const menu =
+            document.getElementById(
+                "adminMenu"
+            );
+
+
+        if (!menu) {
+            return;
+        }
+
+
+        menu.style.display =
+            menu.style.display === "block"
+                ? "none"
+                : "block";
+
+    }
+
+
+    /* =========================
+       UPDATE STATUS
+    ========================== */
+
+    async function updateStatus(
+        appointmentId,
+        newStatus
+    ) {
+
+        try {
+
+            const response =
+                await fetch(
+                    `/admin/appointments/${appointmentId}/status?status=${encodeURIComponent(newStatus)}`,
+                    {
+                        method: "PUT"
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok || !result.success) {
+
+                alert(
+                    "Status update failed: " +
+                    (result.error || result.detail || response.status)
+                );
+
+                await loadDashboard();   // put the dropdown back to the real status
+
+                return;
+
+            }
+
+
+            await loadDashboard();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+
+            alert(
+                "Something went wrong while updating status."
+            );
+
+        }
+
+    }
+
+
+    /* =========================
+       INITIAL LOAD
+    ========================== */
+
+    loadDashboard();
+
+    loadSettings();
+
+</script>

@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+openai>=1.30
+twilio>=9.0
+APScheduler>=3.10,<4
+python-dotenv>=1.0
+psycopg[binary]>=3.2   # PostgreSQL driver (Neon). Only used when DATABASE_URL is set
+tzdata                  # needed on Windows for time zones (Asia/Kolkata)

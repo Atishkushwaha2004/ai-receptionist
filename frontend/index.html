@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Receptionist</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, #dbeafe, transparent 35%),
+                radial-gradient(circle at bottom right, #e0e7ff, transparent 35%),
+                #f4f7fb;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        /* MAIN APP */
+
+        .app {
+            width: 100%;
+            max-width: 1000px;
+            height: 90vh;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 25px 60px rgba(15, 23, 42, 0.12);
+
+            display: flex;
+            flex-direction: column;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            padding: 18px 24px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .avatar {
+
+            width: 46px;
+            height: 46px;
+
+            background: rgba(255,255,255,0.18);
+
+            border: 1px solid rgba(255,255,255,0.3);
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 24px;
+        }
+
+
+        .brand-info h1 {
+
+            font-size: 20px;
+
+            font-weight: 700;
+        }
+
+
+        .status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            margin-top: 4px;
+
+            font-size: 12px;
+
+            opacity: 0.9;
+        }
+
+
+        .status-dot {
+
+            width: 8px;
+            height: 8px;
+
+            background: #22c55e;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 0 3px rgba(34,197,94,0.2);
+        }
+
+
+        .language {
+
+            border: none;
+
+            background: rgba(255,255,255,0.95);
+
+            color: #1e293b;
+
+            padding: 10px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            outline: none;
+        }
+
+
+        /* CHAT */
+
+        .chat {
+
+            flex: 1;
+
+            padding: 25px;
+
+            overflow-y: auto;
+
+            background: #f8fafc;
+        }
+
+
+        .message-row {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 9px;
+
+            margin-bottom: 18px;
+
+            animation: messageIn 0.25s ease;
+        }
+
+
+        .message-row.user-row {
+
+            justify-content: flex-end;
+        }
+
+
+        .small-avatar {
+
+            width: 32px;
+            height: 32px;
+
+            flex-shrink: 0;
+
+            border-radius: 10px;
+
+            background: #e0e7ff;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 17px;
+        }
+
+
+        .message {
+
+            max-width: 72%;
+
+            padding: 14px 17px;
+
+            border-radius: 18px;
+
+            line-height: 1.55;
+
+            font-size: 14px;
+
+            word-wrap: break-word;
+        }
+
+
+        .bot {
+
+            background: white;
+
+            color: #1e293b;
+
+            border: 1px solid #e5e7eb;
+
+            border-bottom-left-radius: 5px;
+
+            box-shadow:
+                0 4px 12px rgba(15,23,42,0.04);
+        }
+
+
+        .user {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border-bottom-right-radius: 5px;
+
+            box-shadow:
+                0 5px 15px rgba(37,99,235,0.18);
+        }
+
+
+        /* TYPING */
+
+        .typing {
+
+            display: flex;
+
+            gap: 4px;
+
+            align-items: center;
+
+            padding: 4px 0;
+        }
+
+
+        .typing span {
+
+            width: 6px;
+            height: 6px;
+
+            background: #64748b;
+
+            border-radius: 50%;
+
+            animation: typing 1.2s infinite;
+        }
+
+
+        .typing span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+
+        .typing span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+
+        /* QUICK ACTIONS */
+
+        .quick-section {
+
+            padding: 15px 20px;
+
+            background: white;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        .quick-title {
+
+            font-size: 12px;
+
+            color: #64748b;
+
+            margin-bottom: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .quick-actions {
+
+            display: flex;
+
+            gap: 9px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .quick-actions button {
+
+            border: 1px solid #dbe3ef;
+
+            background: white;
+
+            color: #334155;
+
+            padding: 10px 14px;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            transition: all 0.2s ease;
+        }
+
+
+        .quick-actions button:hover {
+
+            background: #eff6ff;
+
+            border-color: #93c5fd;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 4px 10px rgba(37,99,235,0.08);
+        }
+
+
+        /* INPUT */
+
+        .input-area {
+
+            display: flex;
+
+            gap: 10px;
+
+            padding: 15px 20px;
+
+            background: white;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        .input-wrapper {
+
+            flex: 1;
+
+            position: relative;
+        }
+
+
+        .input-area input {
+
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 13px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: all 0.2s ease;
+        }
+
+
+        .input-area input:focus {
+
+            border-color: #60a5fa;
+
+            box-shadow:
+                0 0 0 3px rgba(37,99,235,0.08);
+        }
+
+
+        .send-button {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border: none;
+
+            padding: 0 22px;
+
+            border-radius: 13px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: all 0.2s ease;
+        }
+
+
+        .send-button:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 7px 18px rgba(37,99,235,0.2);
+        }
+
+
+        .send-button:active {
+
+            transform: translateY(0);
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+
+            text-align: center;
+
+            font-size: 11px;
+
+            color: #94a3b8;
+
+            padding: 0 0 12px;
+
+            background: white;
+        }
+
+
+        /* ANIMATIONS */
+
+        @keyframes messageIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        @keyframes typing {
+
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+
+            30% {
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 0;
+            }
+
+
+            .app {
+
+                height: 100vh;
+
+                max-width: none;
+
+                border-radius: 0;
+
+                border: none;
+            }
+
+
+            .header {
+
+                padding: 15px 16px;
+            }
+
+
+            .brand-info h1 {
+
+                font-size: 17px;
+            }
+
+
+            .avatar {
+
+                width: 40px;
+                height: 40px;
+
+                font-size: 20px;
+            }
+
+
+            .chat {
+
+                padding: 18px 14px;
+            }
+
+
+            .message {
+
+                max-width: 84%;
+
+                font-size: 14px;
+            }
+
+
+            .quick-section {
+
+                padding: 12px 14px;
+            }
+
+
+            .quick-actions button {
+
+                padding: 9px 11px;
+
+                font-size: 12px;
+            }
+
+
+            .input-area {
+
+                padding: 12px 14px;
+            }
+
+
+            .send-button {
+
+                padding: 0 17px;
+            }
+
+        }
+
+    
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+        .send-button:disabled, .quick-actions button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="brand">
+
+            <div class="avatar">
+                🤖
+            </div>
+
+            <div class="brand-info">
+
+                <h1>
+                    AI Receptionist
+                </h1>
+
+                <div class="status">
+
+                    <span class="status-dot"></span>
+
+                    Online • Ready to help
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+            <select id="languageSelect" class="language" aria-label="Language">
+                <option>English</option>
+                <option>Hinglish</option>
+            </select>
+            <button type="button" id="newChatButton" class="language">New chat</button>
+        </div>
+
+    </div>
+
+
+    <!-- CHAT -->
+
+    <div class="chat">
+
+
+        <div class="message-row">
+
+            <div class="small-avatar">
+                🤖
+            </div>
+
+            <div class="message bot">
+
+                👋 Hello! Welcome to
+                <strong>AI Receptionist</strong>.
+
+                <br><br>
+
+                How can I help you today?
+
+            </div>
+
+        </div>
+
+
+        <div class="message-row">
+
+            <div class="small-avatar">
+                🤖
+            </div>
+
+            <div class="message bot">
+
+                You can book, check,
+                reschedule or cancel an
+                appointment.
+
+                <br><br>
+
+                Aap chahein to neeche diye
+                gaye options bhi use kar sakte hain.
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="quick-section">
+
+        <div class="quick-title">
+
+            Quick actions
+
+        </div>
+
+
+        <div class="quick-actions">
+
+            <button type="button" data-message="I want to book an appointment">📅 Book Appointment</button>
+
+            <button type="button" data-message="I want to check my appointment">🔎 Check Appointment</button>
+
+            <button type="button" data-message="I want to reschedule my appointment">🔄 Reschedule</button>
+
+            <button type="button" data-message="I want to cancel my appointment">❌ Cancel</button>
+
+            <button type="button" data-message="Help me. What can you help me with?">❓ Help</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- INPUT -->
+
+    <div class="input-area">
+
+        <div class="input-wrapper">
+
+            <input
+                type="text"
+                placeholder="Type your message..."
+                maxlength="1000"
+                aria-label="Message"
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <button type="button" class="send-button">
+
+            Send
+
+        </button>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        English & Hinglish supported • AI Receptionist
+
+    </div>
+
+
+</div>
+
+
+<script>
+(function () {
+    // Opened as a file (double-click) -> talk to the local server. Served by FastAPI -> same origin.
+    const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+    const HISTORY_KEY = "aiReceptionistChat.v2";
+    const SESSION_KEY = "aiReceptionistSession";
+    const MAX_SAVED_MESSAGES = 60;
+
+    const chat = document.querySelector(".chat");
+    const input = document.querySelector(".input-area input");
+    const sendButton = document.querySelector(".send-button");
+    const languageSelect = document.getElementById("languageSelect");
+    const newChatButton = document.getElementById("newChatButton");
+    const quickButtons = document.querySelectorAll(".quick-actions button");
+
+    let sending = false;
+
+    function storageGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function storageSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* private mode / full: ignore */ }
+    }
+    function storageRemove(key) {
+        try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+    }
+
+    function createSessionId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return "session-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    }
+
+    // The session id is saved together with the chat, so after a refresh the AI
+    // still remembers the conversation that is shown on screen.
+    let sessionId = storageGet(SESSION_KEY);
+    if (!sessionId) {
+        sessionId = createSessionId();
+        storageSet(SESSION_KEY, sessionId);
+    }
+
+    let history = [];
+    try { history = JSON.parse(storageGet(HISTORY_KEY) || "[]"); } catch (e) { history = []; }
+    if (!Array.isArray(history)) history = [];
+
+    function scrollToBottom() {
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function createRow(role) {
+        const row = document.createElement("div");
+        row.className = "message-row" + (role === "user" ? " user-row" : "");
+        if (role !== "user") {
+            const avatar = document.createElement("div");
+            avatar.className = "small-avatar";
+            avatar.textContent = "🤖";
+            row.appendChild(avatar);
+        }
+        const bubble = document.createElement("div");
+        bubble.className = "message " + (role === "user" ? "user" : "bot");
+        row.appendChild(bubble);
+        chat.appendChild(row);
+        return { row, bubble };
+    }
+
+    function addMessage(role, text, save) {
+        const { bubble } = createRow(role);
+        bubble.textContent = text;          // textContent: never interpreted as HTML
+        if (save) {
+            history.push({ role, text });
+            history = history.slice(-MAX_SAVED_MESSAGES);
+            storageSet(HISTORY_KEY, JSON.stringify(history));
+        }
+        scrollToBottom();
+    }
+
+    function addTyping() {
+        const { row, bubble } = createRow("bot");
+        bubble.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+        scrollToBottom();
+        return row;
+    }
+
+    function setSending(value) {
+        sending = value;
+        sendButton.disabled = value;
+        quickButtons.forEach(function (b) { b.disabled = value; });
+    }
+
+    async function sendMessage(customMessage) {
+        const message = (customMessage || input.value).trim();
+        if (!message || sending) return;
+
+        setSending(true);
+        addMessage("user", message, true);
+        input.value = "";
+        const typingRow = addTyping();
+
+        const controller = new AbortController();
+        const timer = setTimeout(function () { controller.abort(); }, 60000);
+        let reply;
+
+        try {
+            const response = await fetch(API_BASE + "/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    message: message,
+                    language: languageSelect.value,
+                    session_id: sessionId
+                }),
+                signal: controller.signal
+            });
+
+            if (response.status === 429) {
+                reply = "You are sending messages too fast. Please wait a moment and try again.";
+            } else if (!response.ok) {
+                throw new Error("HTTP error: " + response.status);
+            } else {
+                const data = await response.json();
+                reply = data.response || "Sorry, I could not process that.";
+            }
+        } catch (error) {
+            console.error(error);
+            reply = error.name === "AbortError"
+                ? "The server took too long to reply. Please try again."
+                : "Sorry, something went wrong. Please try again.";
+        } finally {
+            clearTimeout(timer);
+        }
+
+        typingRow.remove();
+        addMessage("bot", reply, true);
+        setSending(false);
+        input.focus();
+    }
+
+    // Restore the previous conversation (shown after the two welcome messages)
+    history.forEach(function (item) {
+        if (item && (item.role === "user" || item.role === "bot") && typeof item.text === "string") {
+            addMessage(item.role, item.text, false);
+        }
+    });
+
+    sendButton.addEventListener("click", function () { sendMessage(); });
+
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.isComposing) {
+            event.preventDefault();
+            sendMessage();
+        }
+    });
+
+    quickButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            sendMessage(button.dataset.message);
+        });
+    });
+
+    newChatButton.addEventListener("click", function () {
+        storageRemove(HISTORY_KEY);
+        storageSet(SESSION_KEY, createSessionId());
+        location.reload();
+    });
+})();
+</script>
+
+</body>
+
+</html>
