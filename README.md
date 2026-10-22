@@ -70,7 +70,6 @@
 
    <sub><b>Customer chat</b>: book, check, reschedule, cancel</sub>
    </td>
-![Uploading Admin dashboard.png.png…]()
 
    <td align="center" width="50%">
    <img src="docs/screenshots/admin.png" alt="Admin dashboard"><br>
