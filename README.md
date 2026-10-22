@@ -1,4 +1,4 @@
-<div align="center"> <img src="docs/banner.png" alt="AI Receptionist" width="100%"> <br><img width="1600" height="420" alt="banner" src="https://github.com/user-attachments/assets/7a0fc039-3633-436b-b149-a90fb294a64c" />
+ <br><img width="1600" height="420" alt="banner" src="https://github.com/user-attachments/assets/7a0fc039-3633-436b-b149-a90fb294a64c" />
 
 
 <img src=""C:\Users\HP\Downloads\banner.png"g" alt="AI Receptionist" width="100%">
