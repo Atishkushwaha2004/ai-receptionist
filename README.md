@@ -1,4 +1,4 @@
-<img width="1535" height="705" alt="Screenshot 2026-10-22 064935" src="https://github.com/user-attachments/assets/c59fee2f-82ef-4262-bf14-22f0d576da9a" />
+
  <br><img width="1600" height="420" alt="banner" src="https://github.com/user-attachments/assets/7a0fc039-3633-436b-b149-a90fb294a64c" />
 
 
@@ -74,8 +74,7 @@
 ![Uploading Admin dashboard.png.png…]()
 
    <td align="center" width="50%">
-   <img src="docs/screenshots/admin.png![Uploading Admin dashboard.png.png…]()
-" alt="Admin dashboard"><br>
+   <img src="docs/screenshots/admin.png" alt="Admin dashboard"><br>
       <sub><b>Admin dashboard</b>: manage and confirm appointments</sub>
     </td>
   </tr>
