@@ -68,7 +68,7 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/chat.png" alt="Customer chat"><br><img width="1535" height="705" alt="Screenshot 2026-10-22 064935" src="https://github.com/user-attachments/assets/a0007c15-4a07-4cc2-bb45-ab54e343183e" />
+     <br><img width="1535" height="705" alt="Screenshot 2026-10-22 064935" src="https://github.com/user-attachments/assets/a0007c15-4a07-4cc2- bb45-ab54e343183e" />
 
       <sub><b>Customer chat</b>: book, check, reschedule, cancel</sub>
     </td>
