@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="AI Receptionist" width="100%">
+<img src=""C:\Users\HP\Downloads\banner.png"g" alt="AI Receptionist" width="100%">
 
 <br>
 
