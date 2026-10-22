@@ -67,13 +67,15 @@
 
 <table>
   <tr>
-    <td align="center" width="50%">
-     <br><img width="1535" height="705" alt="Screenshot 2026-10-22 064935" src="https://github.com/user-attachments/assets/a0007c15-4a07-4cc2- bb45-ab54e343183e" />
+    <td align="center" width="50%"> <img src="docs/screenshots/chat.png" alt="Customer chat">
 
-      <sub><b>Customer chat</b>: book, check, reschedule, cancel</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/admin.png" alt="Admin dashboard"><br>
+   <sub><b>Customer chat</b>: book, check, reschedule, cancel</sub>
+   </td><img width="1533" height="821" alt="Admin dashboard png" src="https://github.com/user-attachments/assets/98d8b8fa-cb10-464d-8b00-835a69ebc93a" />
+![Uploading Admin dashboard.png.png…]()
+
+   <td align="center" width="50%">
+   <img src="docs/screenshots/admin.png![Uploading Admin dashboard.png.png…]()
+" alt="Admin dashboard"><br>
       <sub><b>Admin dashboard</b>: manage and confirm appointments</sub>
     </td>
   </tr>
