@@ -1,5 +1,4 @@
-
- <br><img width="1600" height="420" alt="banner" src="https://github.com/user-attachments/assets/7a0fc039-3633-436b-b149-a90fb294a64c" />
+<br><img width="1600" height="420" alt="banner" src="https://github.com/user-attachments/assets/7a0fc039-3633-436b-b149-a90fb294a64c" />
 
 
 <img src=""C:\Users\HP\Downloads\banner.png"g" alt="AI Receptionist" width="100%">
@@ -70,7 +69,7 @@
     <td align="center" width="50%"> <img src="docs/screenshots/chat.png" alt="Customer chat">
 
    <sub><b>Customer chat</b>: book, check, reschedule, cancel</sub>
-   </td><img width="1533" height="821" alt="Admin dashboard png" src="https://github.com/user-attachments/assets/98d8b8fa-cb10-464d-8b00-835a69ebc93a" />
+   </td>
 ![Uploading Admin dashboard.png.png…]()
 
    <td align="center" width="50%">
