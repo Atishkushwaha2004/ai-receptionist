@@ -1,3 +1,4 @@
+<img width="1535" height="705" alt="Screenshot 2026-10-22 064935" src="https://github.com/user-attachments/assets/c59fee2f-82ef-4262-bf14-22f0d576da9a" />
  <br><img width="1600" height="420" alt="banner" src="https://github.com/user-attachments/assets/7a0fc039-3633-436b-b149-a90fb294a64c" />
 
 
@@ -67,7 +68,8 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/screenshots/chat.png" alt="Customer chat"><br>
+      <img src="docs/screenshots/chat.png" alt="Customer chat"><br><img width="1535" height="705" alt="Screenshot 2026-10-22 064935" src="https://github.com/user-attachments/assets/a0007c15-4a07-4cc2-bb45-ab54e343183e" />
+
       <sub><b>Customer chat</b>: book, check, reschedule, cancel</sub>
     </td>
     <td align="center" width="50%">
